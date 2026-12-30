@@ -2,8 +2,6 @@
 
 # Web-Based Calculator
 
-A full-stack calculator with a Spring Boot backend and AngularJS frontend, inspired by the Windows Calculator interface.
-
 [![CI](https://img.shields.io/github/actions/workflow/status/janamirashed/calculator-app/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/janamirashed/calculator-app/actions/workflows/ci.yml)
 [![Java](https://img.shields.io/badge/Java-17-ED8B00?style=flat-square&logo=openjdk&logoColor=white)](https://www.java.com/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-6DB33F?style=flat-square&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
@@ -20,6 +18,8 @@ A full-stack calculator with a Spring Boot backend and AngularJS frontend, inspi
 </div>
 
 ---
+
+A full-stack calculator with a Spring Boot backend and AngularJS frontend, inspired by the Windows Calculator interface.
 
 ## Overview
 
