@@ -77,7 +77,7 @@ angular.module('calculatorApp', [])
         };
 
         vm.appendToDisplay = function(value) {
-            if (vm.shouldResetDisplay) {
+            if (vm.shouldResetDisplay || vm.displayValue === 'E') {
                 vm.displayValue = '';
                 vm.shouldResetDisplay = false;
             }
@@ -95,6 +95,10 @@ angular.module('calculatorApp', [])
         };
 
         vm.handleOperator = function(operator) {
+            if (vm.displayValue === 'E') {
+                return;
+            }
+
             // Convert display operators to backend-friendly format
             var backendOp = operator;
             if (operator === '×') backendOp = '*';
@@ -126,6 +130,9 @@ angular.module('calculatorApp', [])
         };
 
         vm.reciprocal = function() {
+            if (vm.displayValue === 'E') {
+                return;
+            }
             var value = parseFloat(vm.displayValue);
             if (value === 0) {
                 vm.displayValue = 'E';
@@ -138,6 +145,9 @@ angular.module('calculatorApp', [])
         };
 
         vm.square = function() {
+            if (vm.displayValue === 'E') {
+                return;
+            }
             var expression = vm.displayValue + '*' + vm.displayValue;
             vm.sendCalculation(expression);
         };
@@ -174,7 +184,11 @@ angular.module('calculatorApp', [])
                 expression: expression
             };
 
-            $http.post('http://localhost:8080/api/calculate', calculationRequest)
+            $http.post('/api/calculate', calculationRequest, {
+                transformResponse: function(data) {
+                    return data;
+                }
+            })
                 .then(function(response) {
                     vm.displayValue = response.data.toString();
                     vm.currentExpression = '';
